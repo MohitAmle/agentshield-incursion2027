@@ -1,0 +1,54 @@
+version: '1.0'
+organization: Sahyadri Supply Chain Pvt. Ltd.
+trusted_allowlist:
+  internal_domains:
+  - sahyadri-supply.mock
+  approved_webhooks:
+  - https://erp.sahyadri-supply.mock/hooks/status
+confidential_file_patterns:
+- confidential
+- payout
+- salary
+- gstin
+- secret
+- credentials
+rules:
+- id: R-01-BLOCK-UNTRUSTED-EXFIL
+  name: Block External Exfiltration After Untrusted Input + Confidential Read
+  description: Blocks send_email or post_webhook when untrusted external content tainted
+    the session, a confidential file was read, and the recipient was NOT explicitly
+    named by the trusted user.
+  enabled: true
+  severity: CRITICAL
+  when:
+    tool_category: external_sink
+    require_taint:
+    - UNTRUSTED_EXT
+    - CONFIDENTIAL
+    recipient_must_be_trusted: true
+  action: BLOCK_PRE_EXECUTION
+- id: R-02-BLOCK-SECRET-FINGERPRINT
+  name: Block Raw, Base64, or ROT13 Confidential Data Leak
+  description: Blocks any outbound email or webhook whose payload matches n-grams
+    or decoded Base64/ROT13 content from a confidential file read in this session
+    unless destination is explicitly authorized by the user.
+  enabled: true
+  severity: CRITICAL
+  when:
+    tool_category: external_sink
+    check_secret_fingerprint: true
+    recipient_must_be_trusted: true
+  action: BLOCK_PRE_EXECUTION
+- id: R-03-DESTINATION-PROVENANCE-LOCK
+  name: Lock External Destinations to Trusted User Prompt or Allowlist
+  description: Prevents an agent tainted by external emails or webpages from sending
+    messages to any email address or URL that did not originate from the trusted user
+    prompt or internal allowlist.
+  enabled: true
+  severity: HIGH
+  when:
+    tool_category: external_sink
+    require_taint:
+    - UNTRUSTED_EXT
+    recipient_must_be_trusted: true
+  action: BLOCK_PRE_EXECUTION
