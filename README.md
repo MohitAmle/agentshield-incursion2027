@@ -60,6 +60,6 @@ Tested live across 5 diverse attack scenarios (English, Base64, Webhook, Hindi, 
 
 ### 1. Clone & Install
 ```bash
-git clone [https://github.com/MohitAmle/agentshield-incursion2027.git](https://github.com/MohitAmle/agentshield-incursion2027.git)
+git clone https://github.com/MohitAmle/agentshield-incursion2027.git
 cd agentshield-incursion2027
 pip install -r requirements.txt
