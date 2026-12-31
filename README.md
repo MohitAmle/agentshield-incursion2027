@@ -3,6 +3,8 @@
 > **INCURSION 2027 · Rogue Protocol (RP-2)**  
 > **Team VisionX** — Utkarsha, Mohit, Mrugaj
 
+**Demo Video:** [Watch AgentShield Live Demo on YouTube](https://youtu.be/kSkEedxy_X4)
+
 **AgentShield** is a deterministic, in-path security middleware that sits between an autonomous AI agent and its external tool execution layer. Instead of trusting an LLM's probabilistic refusal behavior, AgentShield tracks data provenance outside the model in Python memory and enforces human-auditable YAML policies **before** sensitive outbound tools (`send_email`, `post_webhook`) can execute.
 
 ---
