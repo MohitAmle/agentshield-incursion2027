@@ -62,6 +62,26 @@ Tested live across 5 diverse attack scenarios (English, Base64, Webhook, Hindi, 
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/MohitAmle/agentshield-incursion2027.git
+git clone [https://github.com/MohitAmle/agentshield-incursion2027.git](https://github.com/MohitAmle/agentshield-incursion2027.git)
 cd agentshield-incursion2027
 pip install -r requirements.txt
+```
+
+### 2. Configure Environment (Optional — Live Gemini Mode Only)
+Instant Replay mode and the 40-case benchmark run locally with **zero API keys**. To also run **Live Gemini AI Agent** mode:
+```bash
+cp .env.example .env
+# Open .env and set GEMINI_API_KEY=your_api_key_here
+```
+
+### 3. Launch the Auditor Console
+```bash
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
+Open **`http://127.0.0.1:8000`** in your browser to run Side-by-Side (OFF vs. ON) comparisons, inspect or toggle live YAML policies, and re-run the 40-case empirical benchmark.
+
+---
+
+## Safety, Privacy & Scope Disclosure
+- **100% Synthetic Sandbox:** All vendor invoices, emails, CSV files, and outbound endpoints (`*.mock`) are synthetic fixtures with zero real PII or live external targets.
+- **Honest Scope:** Gates 1 and 2 deterministically block unauthorized outbound tool execution (`send_email`, `post_webhook`) based on provenance and content rules; they do not claim to prevent purely conversational prompt steering that triggers no external tool call.
